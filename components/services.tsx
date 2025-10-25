@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "./ui/card";
 import { Store, ShoppingBag, Camera, PenTool } from "lucide-react";
+import { memo } from "react";
 
 const Services = () => {
   const services = [
@@ -110,4 +111,4 @@ const Services = () => {
   );
 };
 
-export default Services;
+export default memo(Services);

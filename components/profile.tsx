@@ -1,8 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Card, CardContent } from "./ui/card";
 import { Utensils, MapPin, Heart } from "lucide-react";
+import { memo } from "react";
 
 const Profile = () => {
   return (
@@ -26,11 +28,15 @@ const Profile = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <img
-              src="/images/profile.png"
-              alt="おっしー"
-              className="rounded-lg"
-            />
+            <div className="relative w-full aspect-square">
+              <Image
+                src="/images/profile.png"
+                alt="おっしー"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="rounded-lg object-cover"
+              />
+            </div>
           </motion.div>
 
           <motion.div
@@ -77,4 +83,4 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+export default memo(Profile);

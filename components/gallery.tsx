@@ -1,40 +1,41 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Play } from "lucide-react";
-import { useState } from "react";
+import { useState, memo } from "react";
 
 const Gallery = () => {
   const [hoveredVideo, setHoveredVideo] = useState<number | null>(null);
 
   const items = [
     {
-      type: "video",
+      type: "video" as const,
       url: "/videos/short1.mp4",
       thumbnail: "/images/thumbnail1.jpg",
     },
     {
-      type: "video",
+      type: "video" as const,
       url: "/videos/short2.mp4",
       thumbnail: "/images/thumbnail1.jpg",
     },
     {
-      type: "video",
+      type: "video" as const,
       url: "/videos/short3.mp4",
       thumbnail: "/images/thumbnail1.jpg",
     },
     {
-      type: "video",
+      type: "video" as const,
       url: "/videos/short4.mp4",
       thumbnail: "/images/thumbnail2.jpg",
     },
     {
-      type: "video",
+      type: "video" as const,
       url: "/videos/short5.mp4",
       thumbnail: "/images/thumbnail1.jpg",
     },
     {
-      type: "video",
+      type: "video" as const,
       url: "/videos/short6.mp4",
       thumbnail: "/images/thumbnail1.jpg",
     },
@@ -57,7 +58,7 @@ const Gallery = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((item, index) => (
             <motion.div
-              key={index}
+              key={`${item.type}-${index}`}
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -76,19 +77,26 @@ const Gallery = () => {
                     controls
                     controlsList="nodownload"
                     playsInline
-                    preload="metadata"
+                    preload="none"
+                    loading="lazy"
                   />
                   {hoveredVideo === index && (
-                    <div className="absolute inset-0 bg-black bg-opacity-40 pointer-events-none flex items-center justify-center">
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      className="absolute inset-0 bg-black bg-opacity-40 pointer-events-none flex items-center justify-center"
+                    >
                       <Play className="w-12 h-12 text-white" />
-                    </div>
+                    </motion.div>
                   )}
                 </>
               ) : (
-                <img
+                <Image
                   src={item.url}
                   alt={`Gallery item ${index + 1}`}
-                  className="absolute inset-0 w-full h-full object-cover"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
                 />
               )}
             </motion.div>
@@ -99,4 +107,4 @@ const Gallery = () => {
   );
 };
 
-export default Gallery;
+export default memo(Gallery);

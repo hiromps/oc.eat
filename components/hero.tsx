@@ -1,19 +1,22 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const Hero = () => {
   return (
     <section className="relative h-screen flex items-center justify-center">
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1554502078-ef0fc409efce?q=80&w=2048&auto=format&fit=crop')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          filter: "brightness(0.7)",
-        }}
-      />
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="https://images.unsplash.com/photo-1554502078-ef0fc409efce?q=80&w=2048&auto=format&fit=crop"
+          alt="Background"
+          fill
+          priority
+          quality={85}
+          sizes="100vw"
+          className="object-cover brightness-[0.7]"
+        />
+      </div>
       <div className="container mx-auto px-4 relative z-10 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -23,7 +26,7 @@ const Hero = () => {
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ 
+            transition={{
               duration: 1.2,
               delay: 0.3,
               type: "spring",
@@ -32,11 +35,16 @@ const Hero = () => {
             }}
             className="mb-8"
           >
-            <img
-              src="/images/profile.png"
-              alt="おっしー"
-              className="w-48 h-48 mx-auto rounded-full border-4 border-white shadow-xl"
-            />
+            <div className="relative w-48 h-48 mx-auto">
+              <Image
+                src="/images/profile.png"
+                alt="おっしー"
+                width={192}
+                height={192}
+                priority
+                className="rounded-full border-4 border-white shadow-xl"
+              />
+            </div>
           </motion.div>
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
             おっしー【関西グルメ】

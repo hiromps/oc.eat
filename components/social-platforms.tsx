@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Instagram, Star } from "lucide-react";
 import { Card, CardContent } from "./ui/card";
+import { memo } from "react";
 
 const SocialPlatforms = () => {
   const platforms = [
@@ -123,4 +124,4 @@ const SocialPlatforms = () => {
   );
 };
 
-export default SocialPlatforms;
+export default memo(SocialPlatforms);
